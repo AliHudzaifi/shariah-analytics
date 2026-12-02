@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shariah-analytics"
+version = "0.1.0"
+description = "Machine learning and text mining toolkit for classical Arabic Islamic legal (fiqh) texts"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Fahmi Ali Hudaefi" }]
+keywords = ["arabic", "nlp", "text mining", "islamic law", "fiqh", "digital humanities", "quran"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+  "Natural Language :: Arabic",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "networkx>=3.1",
+  "plotly>=5.18",
+  "matplotlib>=3.7",
+  "wordcloud>=1.9",
+  "arabic-reshaper>=3.0",
+  "python-bidi>=0.4",
+  "openpyxl>=3.1",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=7", "pytest-cov>=4", "streamlit>=1.40", "ruff>=0.4"]
+docs = ["sphinx>=7", "furo", "myst-parser"]
+
+[project.scripts]
+shariah-analytics = "shariah_analytics.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AliHudzaifi/shariah-analytics"
+Documentation = "https://shariah-analytics.readthedocs.io"
+Issues = "https://github.com/AliHudzaifi/shariah-analytics/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shariah_analytics"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["shariah_analytics"]
+omit = ["*/app.py"]
+
+[tool.ruff]
+line-length = 110
